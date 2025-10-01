@@ -9,7 +9,6 @@ body {
 	background-color: #f5f7fb;
 	position: relative;
 	overflow-x: hidden;
-	overflow-y: hidden;
 	min-height: 100vh;
 }
 
@@ -94,7 +93,8 @@ body {
 	text-align: center;
 }
 
-.answer-radio:checked + .answer-label {
+/* new — only apply if not disabled */
+.answer-radio:checked:not(:disabled) + .answer-label {
 	background: linear-gradient(135deg, #d6dbf5 0%, #d6dbf5 100%);
 	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 	transform: translateY(-2px);
@@ -106,6 +106,33 @@ body {
 	background: linear-gradient(135deg, #d6dbf5 0%, #d6dbf5 100%);
 	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 	transform: translateY(-2px);
+}
+
+.answer-radio:disabled + .answer-label {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.answer-label.correct {
+	background: linear-gradient(
+		135deg,
+		#d4edda 0%,
+		#c3e6cb 100%
+	); /* Green gradient */
+	color: #155724;
+	border-color: #c3e6cb;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.answer-label.incorrect {
+	background: linear-gradient(
+		135deg,
+		#f8d7da 0%,
+		#f5c6cb 100%
+	); /* Red gradient */
+	color: #721c24;
+	border-color: #f5c6cb;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
 }
 
 .check-answers-btn {
@@ -136,16 +163,48 @@ body {
 	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-@keyframes clickPulse {
-	0% {
-		transform: scale(1);
-	}
-	50% {
-		transform: scale(0.95);
-	}
-	100% {
-		transform: scale(1);
-	}
+.check-answers-btn:disabled {
+	background: linear-gradient(135deg, #6c757d 0%, #6c757d 100%);
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.results {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1em;
+	margin-top: 1em;
+	font-size: 1rem;
+	color: #293264;
+	font-weight: 500;
+	font-family: "Inter", sans-serif;
+}
+
+.reset-quiz-btn {
+	color: #f5f7fb;
+	background: linear-gradient(135deg, #4d5b9e 0%, #6b76c1 100%);
+	border-radius: 12px;
+	padding: 1.2em 2.5em;
+	font-weight: 500;
+	font-size: 1rem;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transition: all 0.3s ease;
+	letter-spacing: 0.05em;
+}
+
+.reset-quiz-btn:hover {
+	background: linear-gradient(135deg, #6b76c1 0%, #8791e0 100%);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+	transform: translateY(-2px);
+}
+
+.reset-quiz-btn:active {
+	transform: translateY(0);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .intro {
@@ -156,7 +215,8 @@ body {
 	min-height: 100vh;
 }
 
-.intro-title {
+.intro-title,
+.loading {
 	font-size: 2.125rem;
 	font-family: "Karla", "Inter", sans-serif;
 	font-weight: 700;
@@ -216,13 +276,14 @@ body {
 	}
 
 	.start-quiz-btn,
-	.check-answers-btn {
+	.check-answers-btn,
+	.reset-quiz-btn {
 		padding: 1em 2em;
 		font-size: 1rem;
 	}
 
 	.quiz {
-		margin-inline: 4em;
+		margin-inline: 2em; /* Reduced margin for smaller screens */
 		padding-top: 2em;
 	}
 
@@ -234,4 +295,73 @@ body {
 		padding: 0.6em 1.5em;
 		font-size: 0.8rem;
 	}
+
+	.results {
+		flex-direction: column;
+		gap: 0.5em;
+		font-size: 0.9rem;
+	}
+}
+
+.loading {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+}
+.quizz-results {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1em;
+	margin-top: 1em;
+}
+.quizz-results p {
+	color: #293264;
+	font-weight: 700;
+}
+
+.quizz-results button {
+	color: #f5f7fb;
+	background: linear-gradient(135deg, #4d5b9e 0%, #6b76c1 100%);
+	border-radius: 12px;
+	font-weight: 600;
+	padding: 1em 2.5em;
+	font-size: 1rem;
+	border: none;
+	outline: none;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	transition: all 0.3s ease;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.quizz-results button:hover {
+	background: linear-gradient(135deg, #6b76c1 0%, #8791e0 100%);
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+	transform: translateY(-2px);
+}
+
+.quizz-results button:active {
+	transform: translateY(0);
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.correct {
+	background-color: #94d7a2;
+	color: #293264;
+	border: none;
+	outline: none;
+}
+.incorrect {
+	background-color: #f8bcbc;
+	border: none;
+	outline: none;
+	color: rgba(41, 50, 100, 0.5);
+}
+
+.grayed-out {
+	border: 0.77px solid #4d5b9e;
+	color: rgba(41, 50, 100, 0.5);
 }
